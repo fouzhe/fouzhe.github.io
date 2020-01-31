@@ -1,0 +1,238 @@
+/* Custom styles for Zhengxiong Luo's website */
+
+/* Adjust sidebar width - make it narrower */
+.primary {
+	-webkit-flex: 1 0 68%;
+	-ms-flex: 1 0 68%;
+	flex: 1 0 68%;
+}
+
+.sidebar {
+	-webkit-flex: 1 0 30.5%;
+	-ms-flex: 1 0 30.5%;
+	flex: 1 0 30.5%;
+}
+
+/* Ensure Full List link uses the same font family as the heading */
+h2#publications a {
+	font-family: inherit;
+}
+
+/* Compact spacing for lists */
+.content li {
+	margin-bottom: 3px;
+}
+
+.content ul ul {
+	margin-top: 2px;
+	margin-bottom: 2px;
+}
+
+.content ul ul li {
+	margin-bottom: 1px;
+	line-height: 1.4;
+}
+
+/* Group label (publications, academic services): small grey text followed by a thin grey rule */
+.group-label {
+	display: flex;
+	align-items: center;
+	margin: 0 0 8px;
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: #000;
+	letter-spacing: 0.02em;
+}
+
+.group-label::after {
+	content: "";
+	flex: 1;
+	margin-left: 10px;
+	border-top: 1px solid #d5d5d5;
+}
+
+
+/* Publication entry: title / authors / venue+links, one per line */
+.pub-title,
+.pub-authors,
+.pub-venue {
+	display: block;
+}
+
+/* Explanatory note inside a group label (e.g. what # means): same look as the label, just spaced */
+.group-label__note {
+	margin-left: 6px;
+	font-weight: 400;
+}
+
+/* Publication entry hierarchy (modelled on haosun.info / al-folio, adapted to Mainroad):
+   title dark and bold, authors grey with my name dark, venue abbreviation in blue,
+   links as quiet outlined boxes that turn the theme red on hover. */
+.pub-venue-abbr {
+	font-style: normal;
+	font-weight: 700;
+	color: #2276CC;
+}
+
+.pub-authors {
+	color: #444;
+}
+
+.pub-authors strong {
+	color: #111;
+}
+
+.pub-venue {
+	margin-bottom: 8px;
+}
+
+.content .pub-links a {
+	display: inline-block;
+	margin-left: 2px;
+	padding: 0 6px;
+	font-size: 0.72rem;
+	font-weight: 400;
+	line-height: 1.45;
+	letter-spacing: 0.015em;
+	color: #555;
+	border: 1px solid #e0e0e0;
+	border-radius: 2px;
+	vertical-align: middle;
+	transition: color .15s ease, border-color .15s ease;
+}
+
+.content .pub-links a:hover {
+	color: #e22d30;
+	border-color: #e22d30;
+	text-decoration: none;
+}
+
+/* A link embedded in the venue text itself (e.g. the arXiv id): quiet, dotted underline */
+.content .pub-venue > a {
+	font-weight: 400;
+	color: inherit;
+	border-bottom: 1px dotted #aaa;
+}
+
+.content .pub-venue > a:hover {
+	color: #e22d30;
+	border-bottom-color: #e22d30;
+	text-decoration: none;
+}
+
+/* Symbol legend at the top of the full publication list */
+.pub-legend {
+	margin: -8px 0 16px;
+	font-size: 0.85rem;
+	color: #444;
+}
+
+/* Small trophy in front of "Best Paper Nominee" (Font Awesome, same red as the text) */
+.pub-award-icon {
+	margin-right: 3px;
+	font-size: 0.85em;
+}
+
+/* About paragraphs: half the usual paragraph gap between them */
+.about-p + .about-p {
+	margin-top: -10px;
+}
+
+/* Avatar lightbox: the photo opens over a dark backdrop; any click (or Esc) closes it */
+.profile__avatar {
+	width: 128px;
+	height: 128px;
+	cursor: zoom-in;
+}
+
+.avatar-lightbox {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.8);
+	cursor: zoom-out;
+}
+
+.avatar-lightbox[hidden] {
+	display: none;
+}
+
+.avatar-lightbox img {
+	max-width: 90vw;
+	max-height: 90vh;
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Year-column rows for Awards / Services: grey year on the left; rows without a year start flush left */
+.content ul.cv-list {
+	margin: 0 0 20px;
+	list-style: none;
+}
+
+.content .cv-list li {
+	display: flex;
+	align-items: baseline;
+	margin: 0;
+	padding: 3.5px 0;
+	line-height: 1.5;
+}
+
+.cv-year {
+	flex: 0 0 44px;
+	margin-right: 14px;
+	font-size: 0.8rem;
+	font-weight: 400;
+	letter-spacing: 0.04em;
+	color: #444;
+}
+
+.cv-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.cv-detail {
+	font-weight: 700;
+}
+
+.content .cv-body a {
+	font-weight: inherit;
+	color: inherit;
+}
+
+.content .cv-body a:hover {
+	color: #e22d30;
+	text-decoration: none;
+}
+
+/* Academic Services sub-headings: bold text, no rule */
+.group-label--bold {
+	font-size: 0.95rem;
+	font-weight: 700;
+}
+
+.group-label--bold::after {
+	display: none;
+}
+
+/* News: date right-aligned at the end of each item (sits on the last text line when it fits,
+   otherwise drops to its own line); the text keeps the full width */
+.widget-recent .widget__item {
+	display: flow-root;
+}
+
+.news-date {
+	float: right;
+	margin-left: 10px;
+	font-size: 0.8rem;
+	font-style: italic;
+	letter-spacing: 0.02em;
+	color: #444;
+	white-space: nowrap;
+}
